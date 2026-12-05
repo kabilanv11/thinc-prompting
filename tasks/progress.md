@@ -26,7 +26,13 @@ Can be deployed as-is with GitHub Pages (Settings → Pages → main / root).
 - [x] Cursive lyrics synced to the songs + floating music notes while playing
 - [x] Richer background: guilloché tile, rotating rosette behind the device, platinum viewport frame, salons list
 
+## Session 3
+- [x] Coat band of 10 pinstripes on the Walkman (9 house coats + your colour), slides on shuffle; "10!" removed from copy
+- [x] Reversed controls (play/stop, ff/rew, volume +/−) with the 1983 wiring toast
+- [x] Email field before "Request a private fitting", validated, saved to localStorage
+
 ## Next / ideas
+- [ ] Hook the fitting form to a real endpoint (e.g. Formspree) if the competition needs submissions to arrive somewhere
 - [ ] Add team members' names to the darkroom captions in index.html if Kabilan wants them
 - [ ] Optional: headphone cable SVG trailing from the socket in the hero
 - [ ] Optional: deploy to GitHub Pages and add the URL here

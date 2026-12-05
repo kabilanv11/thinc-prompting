@@ -46,7 +46,7 @@
           A personal cassette player, hand-lacquered in ten coats, for people who still
           like waiting for the song to come round again.
         </p>
-        <p class="hero__hint">Press the play key on the device. The tape inside is real, in its own way.</p>
+        <p class="hero__hint">Press play on the device. If nothing happens, the keys were wired in 1983. Trust the opposite.</p>
 
         <ol class="jcard" aria-label="Tracklist of the cassette">
           <!-- filled by walkman.js -->
@@ -84,24 +84,18 @@
     <!-- ============ FACTORIAL ============ -->
     <section class="factorial" id="factorial" aria-labelledby="factorial-title">
       <div class="factorial__head">
-        <h2 id="factorial-title">No two alike, mathematically</h2>
+        <h2 id="factorial-title">No two alike</h2>
         <p>
-          Every Promeneur shell is hand-lacquered in ten coats, each a different tint, laid in an order we never repeat.
-          Ten coats can be stacked in ten factorial orders, so the house can make
-          this many before it has to repeat itself:
+          Every shell is hand-lacquered in ten coats. One is the colour you commission below, nine are
+          the house's own, and the order they go on in is yours alone. You can see them as the band of
+          pinstripes under the keys.
         </p>
+        <p class="factorial__line">Your colour, nine of ours, and an order no one else will ever own.</p>
       </div>
-      <p class="equation" aria-live="polite">
-        <span class="equation__lhs">10!</span>
-        <span class="equation__eq">=</span>
-        <span class="equation__terms"></span>
-        <span class="equation__eq">=</span>
-        <span class="equation__total">3,628,800</span>
-      </p>
       <div class="panels" role="img" aria-label="Ten lacquer coats shown in your unit's order"></div>
       <div class="factorial__foot">
         <button class="btn" type="button" data-action="shuffle">Shuffle my unit</button>
-        <p class="unit-no">Your unit is <strong data-unit>No. 1,983,044</strong> of 3,628,800.</p>
+        <p class="unit-no">Your unit: <strong data-unit>No. 1,983,044</strong>. One of 3,628,800.</p>
       </div>
     </section>
 
@@ -231,7 +225,13 @@
           <li>A technician visits each spring to adjust the azimuth and admire your curtains.</li>
           <li>Eleven months between your fitting and the first time you press play.</li>
         </ul>
-        <button class="btn btn--quiet" type="button" data-action="appointment">Request a private fitting</button>
+        <form class="fitting" data-fitting novalidate>
+          <label class="fitting__label" for="fitting-email">Your email, for the salon's reply</label>
+          <div class="fitting__row">
+            <input id="fitting-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+            <button class="btn btn--quiet" type="submit">Request a private fitting</button>
+          </div>
+        </form>
         <p class="invitation__ack" data-ack aria-live="polite"></p>
       </div>
       <ul class="salons" aria-label="Salons">

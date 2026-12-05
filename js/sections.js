@@ -24,11 +24,13 @@ function onceVisible(el, cb, threshold = 0.35) {
 
 // ---------------------------------------------------------------- Factorial
 
+// Nine house coats + the visitor's own colour (the shell, coat index 9).
 const PANEL_TONES = [
-  '#3A0914', '#5A1224', '#7E2238', '#A3445C', '#C9798C',
-  '#E9B4C0', '#D9DCE3', '#9AA3CC', '#5866C2', '#26338F',
+  '#3A0914', '#7E2238', '#C9798C', '#E9B4C0', '#D9DCE3',
+  '#9AA3CC', '#5866C2', '#26338F', '#1D5B4C', 'var(--shell)',
 ];
-const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+PANEL_TONES.forEach((t, i) => document.documentElement.style.setProperty(`--coat-${i}`, t));
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'Yours'];
 const FACT = [1];
 for (let i = 1; i <= 10; i++) FACT[i] = FACT[i - 1] * i;
 
@@ -58,8 +60,6 @@ function shuffled(n) {
 function initFactorial() {
   const panelsEl = document.querySelector('.panels');
   const unitEl = document.querySelector('[data-unit]');
-  const termsEl = document.querySelector('.equation__terms');
-  const totalEl = document.querySelector('.equation__total');
   if (!panelsEl) return;
 
   const panels = PANEL_TONES.map((tone, i) => {
@@ -74,11 +74,12 @@ function initFactorial() {
   function layout(order, animate) {
     const first = new Map(panels.map((p) => [p, p.getBoundingClientRect()]));
     order.forEach((idx) => panelsEl.appendChild(panels[idx]));
+    document.dispatchEvent(new CustomEvent('coats', { detail: { order } }));
     const rank = permutationRank(order) + 1;
     unitEl.textContent = `No. ${rank.toLocaleString('en-GB')}`;
     panelsEl.setAttribute(
       'aria-label',
-      `Ten lacquer coats in the order ${order.map((i) => ROMAN[i]).join(', ')}. Unit ${rank.toLocaleString('en-GB')} of 3,628,800.`
+      `Ten lacquer coats in the order ${order.map((i) => ROMAN[i]).join(', ')}. Unit ${rank.toLocaleString('en-GB')}.`
     );
     if (!animate || reduced()) return;
     panels.forEach((p, k) => {
@@ -100,40 +101,6 @@ function initFactorial() {
   layout(shuffled(10), false);
   document.querySelector('[data-action="shuffle"]').addEventListener('click', () => layout(shuffled(10), true));
 
-  // Build 10 × 9 × … × 1 term by term, with the running product.
-  const terms = [];
-  for (let i = 10; i >= 1; i--) {
-    const s = document.createElement('span');
-    s.className = 'term';
-    s.textContent = String(i);
-    termsEl.appendChild(s);
-    terms.push(s);
-    if (i > 1) {
-      const x = document.createElement('span');
-      x.className = 'term term--op';
-      x.textContent = '×';
-      termsEl.appendChild(x);
-      terms.push(x);
-    }
-  }
-  totalEl.textContent = '1';
-  onceVisible(document.querySelector('.equation'), () => {
-    let product = 1;
-    let n = 10;
-    terms.forEach((t, k) => {
-      setTimeout(() => {
-        t.classList.add('is-in');
-        if (!t.classList.contains('term--op')) {
-          product *= n;
-          n -= 1;
-          totalEl.textContent = product.toLocaleString('en-GB');
-          totalEl.classList.remove('is-tick');
-          void totalEl.offsetWidth;
-          totalEl.classList.add('is-tick');
-        }
-      }, reduced() ? 0 : k * 120);
-    });
-  });
 }
 
 // ---------------------------------------------------------------- Miscommunication
@@ -254,14 +221,29 @@ function initAtelier() {
 // ---------------------------------------------------------------- Bourgeoisie
 
 function initAcquire() {
-  const btn = document.querySelector('[data-action="appointment"]');
+  const form = document.querySelector('[data-fitting]');
   const ack = document.querySelector('[data-ack]');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
+  if (!form) return;
+  const input = form.querySelector('input');
+  const btn = form.querySelector('button');
+  input.addEventListener('input', () => input.removeAttribute('aria-invalid'));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = input.value.trim();
+    if (!input.checkValidity() || !email) {
+      input.setAttribute('aria-invalid', 'true');
+      ack.textContent = 'Enter an email address the salon can write to, like name@example.com.';
+      input.focus();
+      return;
+    }
+    // No server yet: keep requests on this device. Swap for a form endpoint when one exists.
+    const list = JSON.parse(localStorage.getItem('ferrite-fittings') || '[]');
+    list.push({ email, at: new Date().toISOString() });
+    localStorage.setItem('ferrite-fittings', JSON.stringify(list));
+    input.disabled = true;
     btn.disabled = true;
     btn.textContent = 'Fitting requested';
-    ack.textContent =
-      'Request noted. A salon will write to you by post within the season. Please do not call.';
+    ack.textContent = `Request noted. A salon will write to ${email} within the season. Please do not call.`;
     toast('Fitting requested. The house will be in touch, eventually.');
   });
 }

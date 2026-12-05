@@ -4,6 +4,7 @@
 
 import { engine } from './audio.js';
 import { songDuration } from './songs.js';
+import { toast } from './toast.js';
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
@@ -99,6 +100,12 @@ export function deviceSVG(p, { interactive }) {
     <rect class="shell__gloss" x="26" y="46" width="328" height="502" rx="28" fill="url(#${p}-gloss)"/>
     <rect x="27.5" y="47.5" width="325" height="499" rx="27" fill="none" stroke="#fff" stroke-opacity=".18"/>
 
+    <!-- Ten coats: nine house tones and the shell colour, in this unit's order -->
+    <g class="coatband">
+      ${Array.from({ length: 10 }, (_, i) => `<rect class="coat" data-coat="${i}" x="60" y="56" width="26" height="12" rx="1.5" style="fill: var(--coat-${i}); transform: translateX(${i * 26}px)"/>`).join('')}
+      <rect x="60" y="56" width="260" height="12" rx="2" fill="none" stroke="#fff" stroke-opacity=".25"/>
+    </g>
+
     <!-- Door with sapphire window -->
     <g class="door">
       <rect x="50" y="76" width="280" height="204" rx="19" fill="url(#${p}-metal)"/>
@@ -171,6 +178,16 @@ export function deviceSVG(p, { interactive }) {
     <path class="spill" d="M150 250 C 140 300, 200 310, 170 360 S 110 420, 160 460 S 260 470, 230 540 S 160 600, 200 640" />
   </g>
 
+  <!-- Volume buttons (miscommunication: + turns it down, − turns it up) -->
+  <g ${keyAttrs('vol-up', 'Volume up').replace('class="key"', 'class="key key--side"')}>
+    <rect x="356" y="250" width="18" height="44" rx="6" fill="url(#${p}-key)"/>
+    <path d="M361 272 h8 M365 268 v8" class="key__glyph"/>
+  </g>
+  <g ${keyAttrs('vol-down', 'Volume down').replace('class="key"', 'class="key key--side"')}>
+    <rect x="356" y="300" width="18" height="44" rx="6" fill="url(#${p}-key)"/>
+    <path d="M361 322 h8" class="key__glyph"/>
+  </g>
+
   <!-- Volume wheel on the right edge -->
   <g class="volume" ${interactive ? 'role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"' : 'aria-hidden="true"'}>
     <rect x="352" y="372" width="22" height="120" rx="9" fill="url(#${p}-metal)"/>
@@ -239,6 +256,7 @@ export class Walkman {
       b.addEventListener('click', () => engine.toggle())
     );
 
+    document.addEventListener('coats', (e) => this._renderCoats(e.detail.order));
     this.lyricEl = document.querySelector('.lyrics__line');
     this.notesEl = document.querySelector('.notes');
     this.lastLine = null;
@@ -258,10 +276,17 @@ export class Walkman {
       el.classList.add('is-pressed');
       setTimeout(() => el.classList.remove('is-pressed'), 180);
     }
-    if (key === 'play') engine.toggle();
-    if (key === 'stop') engine.stop();
-    if (key === 'next') engine.next();
-    if (key === 'prev') engine.prev();
+    // Wired in 1983 by the man who handled the telex: every control does its opposite.
+    if (key === 'play') engine.stop();
+    if (key === 'stop') engine.play();
+    if (key === 'next') engine.prev();
+    if (key === 'prev') engine.next();
+    if (key === 'vol-up') engine.setVolume(engine.volume - 0.1);
+    if (key === 'vol-down') engine.setVolume(engine.volume + 0.1);
+    if (!this.warned) {
+      this.warned = true;
+      toast('Wired in 1983 by the same gentleman who handled the telex. The house regrets nothing.', 5200);
+    }
   }
 
   _wire(view) {
@@ -347,6 +372,16 @@ export class Walkman {
     );
     const np = document.querySelector('.nowplaying__title');
     if (np) np.textContent = `Side ${s.side}, ${s.title}`;
+  }
+
+  // order[k] = coat index sitting in position k
+  _renderCoats(order) {
+    for (const v of this.views) {
+      order.forEach((coat, pos) => {
+        const r = v.root.querySelector(`.coat[data-coat="${coat}"]`);
+        if (r) r.style.transform = `translateX(${pos * 26}px)`;
+      });
+    }
   }
 
   _renderVolume(v) {
