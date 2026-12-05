@@ -20,8 +20,14 @@ Can be deployed as-is with GitHub Pages (Settings → Pages → main / root).
 - [x] Copy: lacquer is always "coats" (Kabilan's request)
 - [x] Playwright smoke test: no console errors, audio plays, flee moves, both containment triggers work, mobile layout OK
 
+## Session 2 (Kabilan's feedback)
+- [x] Removed the word stamps above sections and the footer (real product site, words stay implicit)
+- [x] Three real team photos in the darkroom (assets/team/member-1..3.jpg); roles only, no names yet
+- [x] Cursive lyrics synced to the songs + floating music notes while playing
+- [x] Richer background: guilloché tile, rotating rosette behind the device, platinum viewport frame, salons list
+
 ## Next / ideas
-- [ ] Replace `assets/team/member-*.svg` placeholders with real team photos and real names/roles in `index.html`
+- [ ] Add team members' names to the darkroom captions in index.html if Kabilan wants them
 - [ ] Optional: headphone cable SVG trailing from the socket in the hero
 - [ ] Optional: deploy to GitHub Pages and add the URL here
 - [ ] Optional: Lighthouse pass (fonts preload, image sizes)

@@ -1,30 +1,8 @@
-// Boot: mount devices, hallmarks, the opening sequence and small atmosphere effects.
+// Boot: mount devices, the opening sequence and small atmosphere effects.
 
 import { walkman } from './walkman.js';
 import { initCustomizer } from './customizer.js';
 import { initSections } from './sections.js';
-
-const HALLMARKS = {
-  pulchritudinous: { glyph: 'P', def: 'adj. Of breathtaking physical beauty.' },
-  bourgeoisie: { glyph: 'B', def: 'n. The comfortable class, and its taste for expensive simplicity.' },
-  factorial: { glyph: 'n!', def: 'n. The product of every whole number from 1 to n, written n!' },
-  xanthophobia: { glyph: 'X', def: 'n. An irrational fear of the colour yellow.' },
-  developer: { glyph: 'D', def: 'n. One who designs and builds a thing. Also the bath that brings a photograph out of blank paper.' },
-  miscommunication: { glyph: 'M', def: 'n. A message that arrives meaning something it never said.' },
-};
-
-function initHallmarks() {
-  document.querySelectorAll('.hallmark').forEach((el) => {
-    const word = el.dataset.word;
-    const h = HALLMARKS[word];
-    if (!h) return;
-    el.innerHTML = `
-      <span class="hallmark__stamp" aria-hidden="true">${h.glyph}</span>
-      <span class="hallmark__word">${word}</span>
-      <span class="hallmark__def" role="tooltip">${h.def}</span>`;
-    el.setAttribute('aria-label', `${word}: ${h.def}`);
-  });
-}
 
 function initTilt() {
   const stage = document.querySelector('.hero__stage');
@@ -58,7 +36,6 @@ function boot() {
   walkman.mount(document.querySelector('[data-device="player"]'), 'pl', true);
   walkman.mount(document.querySelector('[data-device="preview"]'), 'pv', false);
   walkman.init();
-  initHallmarks();
   initCustomizer();
   initSections();
   initTilt();

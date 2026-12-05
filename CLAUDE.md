@@ -17,8 +17,8 @@ Everything is original: no real brand names, logos, trademarks or copyrighted mu
    Yellow is only allowed *inside the panic mechanic* (the fleeing swatch, the
    containment-failure flashes, the revealed ARCHIVE 1983 swatch).
    Rough "yellow" hue band we treat as forbidden: **hue 40°–70°** (HSL).
-2. **All six words must stay visibly mapped** (see the table below). Every section
-   carries a *hallmark* stamp naming its word, and the footer lists all six.
+2. **The six words are expressed, not labelled.** Kabilan wants a real product website: no word
+   stamps above sections and no footer listing the words. Each word lives in a feature (table below).
 3. **Audio is generated in the browser** with the Web Audio API (`js/audio.js`).
    No audio files, no copyrighted tunes. The four songs are original compositions
    written as note data.
@@ -52,6 +52,7 @@ Palette — oxblood lacquer and platinum, a jewellery-house palette with **no go
 | `--panic` | `#FFD60A` | **only** inside panic/containment code paths |
 
 Type
+- Script: **Pinyon Script**, only for the lyrics.
 - Display: **Gloock** (high-contrast serif with sharp wedge serifs) — product name, section titles, the price-in-words.
 - Text: **Familjen Grotesk** — body, controls, captions.
 - Never Inter / Roboto / Arial / Space Grotesk. Sentence case; no all-caps eyebrow labels.
@@ -63,9 +64,13 @@ Motion
 
 Signature element: the interactive Walkman in the hero. Everything else stays quiet.
 
-Hallmarks: instead of eyebrow labels, each section has a small silver *hallmark*
-stamp (the marks punched into precious metal) containing its competition word,
-with the definition on hover/focus.
+Luxury atmosphere: engine-turned guilloché tile under the whole page, a large guilloché rosette
+behind the hero device that turns while music plays, a hairline platinum frame around the viewport,
+salon addresses in the acquisition section.
+
+Music presence: cursive lyrics (Pinyon Script, `lyrics` arrays in `js/songs.js`) appear two bars per
+line while a song plays, bottom-centre in the hero and under the now-playing pill elsewhere.
+Music notes float up out of the device (or the pill) while playing.
 
 ## File map
 
@@ -78,7 +83,8 @@ js/songs.js         the four original songs as data
 js/walkman.js       device UI: keys, reels, VU, volume wheel, J-card
 js/customizer.js    swatches, fleeing yellow, archive swatch, hue wheel, panic
 js/sections.js      factorial shuffle, telex slider, atelier drawing, darkroom
-assets/team/        put real team photos here (see progress.md)
+assets/team/        member-1..3.jpg, the three real team photos (4:5 crops)
+assets/guilloche-*  generated guilloché SVG backgrounds
 ```
 
 ## Copy rules

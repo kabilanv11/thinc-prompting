@@ -239,6 +239,12 @@ export class Walkman {
       b.addEventListener('click', () => engine.toggle())
     );
 
+    this.lyricEl = document.querySelector('.lyrics__line');
+    this.notesEl = document.querySelector('.notes');
+    this.lastLine = null;
+    this.noteClock = 0;
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     this._buildJCard();
     this._renderVolume(engine.volume);
     requestAnimationFrame((t) => this._frame(t));
@@ -392,7 +398,56 @@ export class Walkman {
       v.needle.setAttribute('transform', `rotate(${needle.toFixed(2)} 75 84)`);
       v.counter.textContent = String(Math.floor(this.counter) % 1000).padStart(3, '0');
     }
+    this._lyrics();
+    this._notes(dt);
     requestAnimationFrame((t) => this._frame(t));
+  }
+
+  // Cursive lyric lines, two bars each, in the page whitespace while a song plays.
+  _lyrics() {
+    const el = this.lyricEl;
+    if (!el) return;
+    const s = engine.song;
+    const bar = Math.floor(engine.step / 16);
+    let idx = -1;
+    if (engine.playing && !engine.chewing && bar >= 2 && bar < s.bars - 1) {
+      idx = Math.floor((bar - 2) / 2) % s.lyrics.length;
+    }
+    const key = idx >= 0 ? `${engine.track}:${idx}` : 'off';
+    if (key === this.lastLine) return;
+    this.lastLine = key;
+    const holder = el.parentElement;
+    holder.classList.remove('is-in');
+    setTimeout(() => {
+      if (this.lastLine !== key || idx < 0) return;
+      el.textContent = s.lyrics[idx];
+      holder.classList.add('is-in');
+    }, 500);
+  }
+
+  // Music notes drift up out of the device (or the now-playing pill once you scroll past).
+  _notes(dt) {
+    if (!this.notesEl || !engine.playing || this.reduced) return;
+    this.noteClock += dt;
+    const every = engine.chewing ? 0.12 : 0.5;
+    if (this.noteClock < every) return;
+    this.noteClock = 0;
+    let origin = this.views[0].root.querySelector('.door').getBoundingClientRect();
+    if (origin.bottom < 0 || origin.top > window.innerHeight) {
+      origin = document.querySelector('.nowplaying').getBoundingClientRect();
+      if (origin.width === 0) return;
+    }
+    const n = document.createElement('span');
+    const glyphs = engine.chewing ? ['♪', '♫', '♬', '♩', '♭', '♯', '𝄪'] : ['♪', '♫', '♬', '♩', '𝄞'];
+    n.className = 'note';
+    n.textContent = glyphs[(Math.random() * glyphs.length) | 0];
+    n.style.left = `${origin.left + Math.random() * origin.width}px`;
+    n.style.top = `${origin.top + origin.height * (0.2 + Math.random() * 0.6)}px`;
+    n.style.setProperty('--dx', `${(Math.random() - 0.5) * 160}px`);
+    n.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+    n.style.setProperty('--size', `${1 + Math.random() * 1.4}rem`);
+    n.addEventListener('animationend', () => n.remove());
+    this.notesEl.appendChild(n);
   }
 }
 

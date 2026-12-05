@@ -9,6 +9,7 @@
 export const SONGS = [
   {
     id: 'velvet-commute',
+    lyrics: ['the city hums in oxblood light', 'I wind the hours back by hand', 'your coat still smells of winter rain', 'the tram goes slow, I let it go', 'press play and wait for the chorus to arrive', 'nothing streams, and nothing ends', 'the reels turn slow, the street turns rose', 'I’ll walk the long way home tonight'],
     title: 'Velvet Commute',
     side: 'A',
     bpm: 92,
@@ -36,6 +37,7 @@ export const SONGS = [
   },
   {
     id: 'lacquer-and-rain',
+    lyrics: ['ten coats of rain upon the glass', 'each one dried a week too slow', 'you said patience was a luxury', 'so I bought a little more', 'the gutters sing in minor keys', 'the tape hiss sounds like you breathing', 'polish it with charcoal, darling', 'let the shine take its time'],
     title: 'Lacquer & Rain',
     side: 'A',
     bpm: 76,
@@ -63,6 +65,7 @@ export const SONGS = [
   },
   {
     id: 'rue-des-promeneurs',
+    lyrics: ['down the rue with nowhere to be', 'a cassette and a borrowed key', 'bonjour to the baker, bonjour to the bells', 'the side runs out, I flip it myself', 'walking, walking, not running late', 'the boulevard can always wait', 'skip a stone, skip a song', 'the long way round was right all along'],
     title: 'Rue des Promeneurs',
     side: 'B',
     bpm: 116,
@@ -90,6 +93,7 @@ export const SONGS = [
   },
   {
     id: 'platinum-hour',
+    lyrics: ['the light goes silver after six', 'the city lowers its voice', 'one more side before we sleep', 'the counter clicks to zero', 'hush, the reels are slowing down', 'platinum hour, stay a while', 'the tape remembers what we said', 'goodnight, and rewind'],
     title: 'Platinum Hour',
     side: 'B',
     bpm: 66,
