@@ -189,7 +189,12 @@ function initAtelier() {
   const pen = bp.querySelector('.pen');
   svg.querySelectorAll('.bp-line, .bp-dim').forEach((p) => p.setAttribute('pathLength', '1'));
 
-  onceVisible(bp, () => {
+  // Redraw every time the blueprint comes back into view; reset instantly when it leaves.
+  let run = 0;
+  function draw() {
+    const id = ++run;
+    bp.classList.remove('is-drawing');
+    void bp.getBoundingClientRect(); // restart transitions from the blank state
     bp.classList.add('is-drawing');
     if (reduced()) return;
     const total = outline.getTotalLength();
@@ -197,6 +202,7 @@ function initAtelier() {
     const start = performance.now();
     pen.classList.add('is-moving');
     function step(now) {
+      if (id !== run) return;
       const t = Math.min(1, (now - start) / duration);
       const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
       const pt = outline.getPointAtLength(eased * total);
@@ -206,10 +212,25 @@ function initAtelier() {
       const y = pt.y * ctm.d + ctm.f - host.top;
       pen.style.transform = `translate(${x}px, ${y}px)`;
       if (t < 1) requestAnimationFrame(step);
-      else setTimeout(() => pen.classList.remove('is-moving'), 400);
+      else setTimeout(() => id === run && pen.classList.remove('is-moving'), 400);
     }
     requestAnimationFrame(step);
-  }, 0.4);
+  }
+  let visible = false;
+  new IntersectionObserver(
+    ([e]) => {
+      if (e.intersectionRatio >= 0.4 && !visible) {
+        visible = true;
+        draw();
+      } else if (!e.isIntersecting && visible) {
+        visible = false;
+        run++;
+        bp.classList.remove('is-drawing');
+        pen.classList.remove('is-moving');
+      }
+    },
+    { threshold: [0, 0.4] }
+  ).observe(bp);
 
   // Darkroom: prints develop when they come into view; hover agitates the tray.
   const prints = document.querySelectorAll('.print');

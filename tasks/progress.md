@@ -30,6 +30,7 @@ Can be deployed as-is with GitHub Pages (Settings → Pages → main / root).
 - [x] Coat band of 10 pinstripes on the Walkman (9 house coats + your colour), slides on shuffle; "10!" removed from copy
 - [x] Reversed controls (play/stop, ff/rew, volume +/−) with the 1983 wiring toast
 - [x] Email field before "Request a private fitting", validated, saved to localStorage
+- [x] Blueprint drawing replays every time it scrolls back into view
 
 ## Next / ideas
 - [ ] Hook the fitting form to a real endpoint (e.g. Formspree) if the competition needs submissions to arrive somewhere
