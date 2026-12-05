@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Promeneur No. 1 — Maison Ferrite</title>
+  <meta name="description" content="A personal cassette player, hand-lacquered in ten coats. Maison Ferrite, Paris." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Familjen+Grotesk:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='4' fill='%234A0E1C'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%23D9DCE3'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23D9DCE3'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Grain + panic layers -->
+  <div class="grain" aria-hidden="true"></div>
+  <div class="panic-veil" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top" aria-label="Maison Ferrite, back to top">
+      <span class="wordmark__maison">Maison</span> Ferrite
+    </a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="#materials">Materials</a>
+      <a href="#colour">Colour</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#acquire">Acquire</a>
+    </nav>
+    <button class="nowplaying" type="button" data-action="toggle" aria-label="Play or pause the tape">
+      <span class="nowplaying__reel" aria-hidden="true"></span>
+      <span class="nowplaying__title">Side A, Velvet Commute</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO / PULCHRITUDINOUS ============ -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <span class="hallmark" data-word="pulchritudinous" tabindex="0"></span>
+        <h1 class="hero__title" id="hero-title" aria-label="Le Promeneur">
+          <span class="hero__line"><span>Le</span></span>
+          <span class="hero__line"><span>Promeneur</span></span>
+        </h1>
+        <p class="hero__lede">
+          A personal cassette player, hand-lacquered in ten coats, for people who still
+          like waiting for the song to come round again.
+        </p>
+        <p class="hero__hint">Press the play key on the device. The tape inside is real, in its own way.</p>
+
+        <ol class="jcard" aria-label="Tracklist of the cassette">
+          <!-- filled by walkman.js -->
+        </ol>
+      </div>
+
+      <div class="hero__stage">
+        <div class="device-mount" data-device="player"></div>
+        <div class="stage-floor" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ MATERIALS / PULCHRITUDINOUS ============ -->
+    <section class="materials" id="materials" aria-labelledby="materials-title">
+      <div class="materials__copy">
+        <span class="hallmark" data-word="pulchritudinous" tabindex="0"></span>
+        <h2 id="materials-title">Four parts, eleven months</h2>
+        <dl class="spec">
+          <div><dt>Frame</dt><dd>Platinum-finished aluminium, milled from one billet and brushed by hand in one direction only.</dd></div>
+          <div><dt>Shell</dt><dd>Ten coats of urushi lacquer, each a slightly different tint, each cured for a week and polished with charcoal.</dd></div>
+          <div><dt>Window</dt><dd>Sapphire crystal, so the reels stay visible and the scratches stay theoretical.</dd></div>
+          <div><dt>Tape</dt><dd>A C-46 wound in the atelier, with four songs we wrote for it.</dd></div>
+        </dl>
+      </div>
+      <div class="exploded" aria-hidden="true">
+        <div class="exploded__stack">
+          <div class="layer layer--frame"><span>Frame</span></div>
+          <div class="layer layer--shell"><span>Shell</span></div>
+          <div class="layer layer--window"><span>Window</span></div>
+          <div class="layer layer--tape"><span>Tape</span><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FACTORIAL ============ -->
+    <section class="factorial" id="factorial" aria-labelledby="factorial-title">
+      <div class="factorial__head">
+        <span class="hallmark" data-word="factorial" tabindex="0"></span>
+        <h2 id="factorial-title">No two alike, mathematically</h2>
+        <p>
+          Every Promeneur shell is hand-lacquered in ten coats, each a different tint, laid in an order we never repeat.
+          Ten coats can be stacked in ten factorial orders, so the house can make
+          this many before it has to repeat itself:
+        </p>
+      </div>
+      <p class="equation" aria-live="polite">
+        <span class="equation__lhs">10!</span>
+        <span class="equation__eq">=</span>
+        <span class="equation__terms"></span>
+        <span class="equation__eq">=</span>
+        <span class="equation__total">3,628,800</span>
+      </p>
+      <div class="panels" role="img" aria-label="Ten lacquer coats shown in your unit's order"></div>
+      <div class="factorial__foot">
+        <button class="btn" type="button" data-action="shuffle">Shuffle my unit</button>
+        <p class="unit-no">Your unit is <strong data-unit>No. 1,983,044</strong> of 3,628,800.</p>
+      </div>
+    </section>
+
+    <!-- ============ COLOUR / XANTHOPHOBIA ============ -->
+    <section class="colour" id="colour" aria-labelledby="colour-title">
+      <div class="colour__copy">
+        <span class="hallmark" data-word="xanthophobia" tabindex="0"></span>
+        <h2 id="colour-title">Commission your colour</h2>
+        <p>
+          Choose a lacquer for the shell, or mix your own on the wheel. The house will make it in
+          any colour you like. Almost.
+        </p>
+
+        <div class="swatches" role="radiogroup" aria-label="Shell lacquer">
+          <!-- filled by customizer.js -->
+        </div>
+
+        <div class="wheel-wrap">
+          <div class="wheel" role="slider" tabindex="0" aria-label="Custom lacquer hue" aria-valuemin="0" aria-valuemax="359" aria-valuenow="345">
+            <div class="wheel__ring"></div>
+            <div class="wheel__redaction" aria-hidden="true"><span>Withheld</span></div>
+            <div class="wheel__core">
+              <span class="wheel__readout">Custom</span>
+            </div>
+            <div class="wheel__knob"></div>
+          </div>
+          <p class="wheel__note">Drag the knob around the wheel. One part of it has been withheld.</p>
+        </div>
+
+        <p class="colour__status" aria-live="polite" data-status>Shell: Oxblood Urushi</p>
+      </div>
+      <div class="colour__stage">
+        <div class="device-mount" data-device="preview"></div>
+      </div>
+    </section>
+
+    <!-- ============ MISCOMMUNICATION ============ -->
+    <section class="telex" id="telex" aria-labelledby="telex-title">
+      <div class="telex__copy">
+        <span class="hallmark" data-word="miscommunication" tabindex="0"></span>
+        <h2 id="telex-title">Why the house fears one colour</h2>
+        <p>
+          In March 1983 our founder sent a telex from Paris to the factory. The line was bad and
+          the message was retyped at four relay offices on the way. Drag the slider to follow it
+          down the wire.
+        </p>
+        <label class="telex__slider">
+          <span>Relay office</span>
+          <input type="range" min="0" max="4" step="1" value="0" data-telex-range />
+          <output data-telex-office>Paris, original</output>
+        </label>
+        <p class="telex__after" data-telex-after hidden>
+          The factory did exactly as it was told. Eighteen months later 1,983 units had been
+          shipped in a colour we no longer name. All of them were recalled and melted down. The
+          last swatch is kept in the archive, under seal.
+        </p>
+      </div>
+      <figure class="telex__paper">
+        <div class="telex__tape" aria-hidden="true"></div>
+        <header>
+          <span>Telex 0314 / Paris to works</span>
+          <span data-telex-stamp>Generation 1</span>
+        </header>
+        <blockquote class="telex__msg" data-telex-msg aria-live="polite"></blockquote>
+        <figcaption>Reproduced from the house archive.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ DEVELOPER ============ -->
+    <section class="atelier" id="atelier" aria-labelledby="atelier-title">
+      <div class="atelier__copy">
+        <span class="hallmark" data-word="developer" tabindex="0"></span>
+        <h2 id="atelier-title">At the drawing desk</h2>
+        <p>
+          Each Promeneur starts as a single drawing. Our developer redraws the outline until the
+          corners feel like a pebble in the hand, then annotates the margins for the workshop.
+        </p>
+      </div>
+      <div class="blueprint" aria-hidden="true">
+        <svg class="blueprint__svg" viewBox="0 0 600 380">
+          <defs>
+            <pattern id="bp-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-opacity=".12" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="600" height="380" fill="url(#bp-grid)" />
+          <path class="bp-line" id="bp-outline" d="M150 60 H450 Q480 60 480 90 V310 Q480 340 450 340 H150 Q120 340 120 310 V90 Q120 60 150 60 Z" />
+          <path class="bp-line" d="M165 95 H435 Q445 95 445 105 V215 Q445 225 435 225 H165 Q155 225 155 215 V105 Q155 95 165 95 Z" />
+          <circle class="bp-line" cx="235" cy="160" r="34" />
+          <circle class="bp-line" cx="365" cy="160" r="34" />
+          <circle class="bp-line" cx="235" cy="160" r="10" />
+          <circle class="bp-line" cx="365" cy="160" r="10" />
+          <path class="bp-line" d="M170 40 h50 M235 40 h50 M300 40 h50 M365 40 h50" />
+          <path class="bp-line" d="M480 250 a22 22 0 0 1 0 60" />
+          <path class="bp-dim" d="M120 360 H480 M120 352 v16 M480 352 v16" />
+          <path class="bp-dim" d="M500 60 V340 M492 60 h16 M492 340 h16" />
+          <text class="bp-note" x="300" y="376" text-anchor="middle">112 mm</text>
+          <text class="bp-note" x="520" y="205" transform="rotate(90 520 205)" text-anchor="middle">84 mm</text>
+          <text class="bp-note bp-note--hand" x="14" y="110">radius 9 mm,</text>
+          <text class="bp-note bp-note--hand" x="14" y="128">softer, again</text>
+          <text class="bp-note bp-note--hand" x="490" y="240">knurl ×60</text>
+          <text class="bp-note bp-note--hand" x="170" y="285">sapphire, not glass</text>
+          <text class="bp-note bp-note--hand bp-note--warn" x="300" y="315" text-anchor="middle">no ███████. obviously.</text>
+        </svg>
+        <div class="pen" aria-hidden="true"></div>
+      </div>
+
+      <div class="darkroom" aria-labelledby="developed-title">
+        <h3 id="developed-title">Developed by</h3>
+        <p class="darkroom__lede">
+          Our team photographs come out of the developer tray as you arrive. Give them a moment.
+        </p>
+        <ul class="prints">
+          <li class="print" style="--i:0"><div class="print__paper"><img src="assets/team/member-1.svg" alt="Placeholder portrait for a team member" /></div><p><strong>Team member</strong><span>Creative direction</span></p></li>
+          <li class="print" style="--i:1"><div class="print__paper"><img src="assets/team/member-2.svg" alt="Placeholder portrait for a team member" /></div><p><strong>Team member</strong><span>Industrial design</span></p></li>
+          <li class="print" style="--i:2"><div class="print__paper"><img src="assets/team/member-3.svg" alt="Placeholder portrait for a team member" /></div><p><strong>Team member</strong><span>Sound and tape</span></p></li>
+          <li class="print" style="--i:3"><div class="print__paper"><img src="assets/team/member-4.svg" alt="Placeholder portrait for a team member" /></div><p><strong>Team member</strong><span>Front-end developer</span></p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ BOURGEOISIE ============ -->
+    <section class="acquire" id="acquire" aria-labelledby="acquire-title">
+      <span class="hallmark" data-word="bourgeoisie" tabindex="0"></span>
+      <div class="invitation">
+        <p class="invitation__pre">Maison Ferrite requests the pleasure of your patience</p>
+        <h2 id="acquire-title" class="invitation__price">Twenty-four thousand euros</h2>
+        <p class="invitation__sub">Cassette not included. Nostalgia, as ever, is extra.</p>
+        <ul class="invitation__terms">
+          <li>Offered first to clients who already own something they never use.</li>
+          <li>Shell lacquered in any colour you choose, with one exception.</li>
+          <li>A technician visits each spring to adjust the azimuth and admire your curtains.</li>
+          <li>Eleven months between your fitting and the first time you press play.</li>
+        </ul>
+        <button class="btn btn--quiet" type="button" data-action="appointment">Request a private fitting</button>
+        <p class="invitation__ack" data-ack aria-live="polite"></p>
+      </div>
+      <p class="acquire__aside">
+        For the bourgeoisie, the problem has never been the price. It is finding something the
+        neighbours cannot simply stream.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__mark">Maison Ferrite</div>
+    <p class="footer__words">Hallmarked with six words:</p>
+    <ul class="footer__hallmarks" aria-label="Competition words used on this page">
+      <li><a href="#top">Pulchritudinous</a></li>
+      <li><a href="#acquire">Bourgeoisie</a></li>
+      <li><a href="#factorial">Factorial</a></li>
+      <li><a href="#colour">Xanthophobia</a></li>
+      <li><a href="#atelier">Developer</a></li>
+      <li><a href="#telex">Miscommunication</a></li>
+    </ul>
+    <p class="footer__fine">
+      A fictional house, built for a creative competition. All music is synthesised live in your
+      browser from original note data. No real brands were harmed.
+    </p>
+  </footer>
+
+  <!-- Containment failure overlay -->
+  <div class="containment" role="alertdialog" aria-modal="true" aria-labelledby="containment-title" hidden>
+    <div class="containment__inner">
+      <p class="containment__code">Protocol 1983</p>
+      <h2 id="containment-title" class="containment__title" data-glitch="Containment failure">Containment failure</h2>
+      <p class="containment__body">A forbidden lacquer reached the shell. The deck is eating the tape. Restoring a safe colour.</p>
+      <div class="containment__bar"><i></i></div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

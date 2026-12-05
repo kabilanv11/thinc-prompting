@@ -30,9 +30,9 @@ Everything is original: no real brand names, logos, trademarks or copyrighted mu
 
 | Word | Where | How |
 |---|---|---|
-| **Pulchritudinous** | Hero + "Materials" | The device itself: a lacquer-and-platinum object, 40 coats of lacquer, sapphire window. Materials section is an exploded view. |
+| **Pulchritudinous** | Hero + "Materials" | The device itself: a lacquer-and-platinum object, ten coats of urushi lacquer, sapphire window. Materials section is an exploded view. |
 | **Bourgeoisie** | "Acquisition" | Price written out in words (twenty-four thousand euros, cassette not included), appointment-only invitation card, satirical copy about nostalgia as a luxury. |
-| **Factorial** | "No two alike" | Each unit layers 10 lacquer panels in a unique order. 10! = 3,628,800 possible units. The equation builds term by term; "Shuffle my unit" reorders the 10 strips (FLIP animation) and shows your unit's permutation index. |
+| **Factorial** | "No two alike" | Each shell is hand-lacquered in 10 coats stacked in a unique order. 10! = 3,628,800 possible units. The equation builds term by term; "Shuffle my unit" reorders the 10 coat strips (FLIP animation) and shows your unit's permutation index. |
 | **Xanthophobia** | "Commission your colour" (customizer) | The house fears yellow. Signal Yellow swatch **flees the cursor**. **ARCHIVE 1983 — [REDACTED]** locked swatch. Custom hue wheel has a *censored band* over yellow. Forcing the knob into it (or catching the swatch) = **containment failure**: screen shake, glitch, cassette door pops, audio chews the tape (pitch wind-down, warble, dropouts, crackle). Each failure un-redacts one more letter of the archive swatch. |
 | **Miscommunication** | "The 1983 telex" | Origin story of the fear: the founder's telex "Absolutely no yellow" degraded through bad lines into "FINISH: YELLOW. ABSOLUTELY. 1983 UNITS." A generation-loss slider walks through the garbled copies. 1,983 yellow units were shipped, recalled and melted down — hence ARCHIVE 1983. |
 | **Developer** | "The atelier" + "Developed by" | (1) A designer at work: the blueprint of the device draws itself, a pen follows the path (CSS `offset-path`), margin notes appear. (2) Team photos sit in a darkroom *developer* tray and develop from blank paper when scrolled into view — double meaning of "developer". |
@@ -80,6 +80,10 @@ js/customizer.js    swatches, fleeing yellow, archive swatch, hue wheel, panic
 js/sections.js      factorial shuffle, telex slider, atelier drawing, darkroom
 assets/team/        put real team photos here (see progress.md)
 ```
+
+## Copy rules
+- Lacquer on the shell is always called **coats**, never "layers" or "panels" (Kabilan: "coat" sounds more bourgeois).
+- Sentence case, plain verbs, dry luxury humour.
 
 ## Conventions for other Claude sessions
 - Keep the rules above. If you add colours, check their hue is outside 40°–70°.

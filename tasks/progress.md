@@ -1,9 +1,27 @@
-# Progress
+# Progress (update at the end of every session)
 
-## Status
-- [x] Repo set up, CLAUDE.md with design decisions
-- [ ] Page skeleton and design tokens
-- [ ] Animated Walkman + Web Audio player with 4 original songs
-- [ ] Colour customizer + xanthophobia panic mechanic
-- [ ] Factorial, telex (miscommunication), atelier + darkroom (developer), acquisition (bourgeoisie)
-- [ ] Browser test + screenshots
+Live locally: `npx serve . -l 4173`, then open http://localhost:4173 (ES modules need a server).
+Can be deployed as-is with GitHub Pages (Settings → Pages → main / root).
+
+## Done
+- [x] CLAUDE.md with design decisions, word map, palette, rules
+- [x] Page skeleton: hero, materials, factorial, colour, telex, atelier + darkroom, acquisition, footer
+- [x] Original SVG cassette player (`js/walkman.js`): working keys (rew / play / ff / stop), spinning reels with
+      physically scaled tape packs, VU needle driven by the analyser, tape counter, volume wheel (drag/scroll/arrows)
+- [x] Web Audio tape engine (`js/audio.js`) + 4 original songs as note data (`js/songs.js`), with wow/flutter,
+      hiss, reverb, FF/REW whirr, J-card tracklist, now-playing pill in the top bar
+- [x] Xanthophobia: fleeing Signal Yellow swatch, sealed ARCHIVE 1983 — [REDACTED] swatch that un-redacts
+      after each containment failure (fully unsealed after 3), hue wheel with a withheld band over yellow,
+      fear vignette + device tremble, containment failure overlay + tape-chew audio
+- [x] Factorial equation building term by term, 10 coat strips with FLIP shuffle and permutation rank
+- [x] Telex generation-loss slider (Miscommunication) explaining the 1983 incident
+- [x] Blueprint that draws itself with a moving pen, darkroom prints that develop (Developer)
+- [x] Acquisition invitation card (Bourgeoisie)
+- [x] Copy: lacquer is always "coats" (Kabilan's request)
+- [x] Playwright smoke test: no console errors, audio plays, flee moves, both containment triggers work, mobile layout OK
+
+## Next / ideas
+- [ ] Replace `assets/team/member-*.svg` placeholders with real team photos and real names/roles in `index.html`
+- [ ] Optional: headphone cable SVG trailing from the socket in the hero
+- [ ] Optional: deploy to GitHub Pages and add the URL here
+- [ ] Optional: Lighthouse pass (fonts preload, image sizes)
