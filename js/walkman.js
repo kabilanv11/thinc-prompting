@@ -4,7 +4,6 @@
 
 import { engine } from './audio.js';
 import { songDuration } from './songs.js';
-import { toast } from './toast.js';
 
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 
@@ -283,10 +282,6 @@ export class Walkman {
     if (key === 'prev') engine.next();
     if (key === 'vol-up') engine.setVolume(engine.volume - 0.1);
     if (key === 'vol-down') engine.setVolume(engine.volume + 0.1);
-    if (!this.warned) {
-      this.warned = true;
-      toast('Wired in 1983 by the same gentleman who handled the telex. The house regrets nothing.', 5200);
-    }
   }
 
   _wire(view) {
